@@ -1,0 +1,90 @@
+{
+  "name": "PitchForgeLy",
+  "modules": [
+    "db",
+    "gemini-extract",
+    "settings",
+    "pitchforgely",
+    "pro"
+  ],
+  "primaryTab": "pitchforgely",
+  "modulesCfg": {
+    "db": {
+      "name": "pitchforgely",
+      "version": 1,
+      "stores": [
+        {
+          "name": "decks",
+          "keyPath": "id",
+          "indexes": [
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        },
+        {
+          "name": "themes",
+          "keyPath": "id"
+        }
+      ]
+    },
+    "settings": {
+      "storageKey": "pitchforgely_ai_key",
+      "providers": [
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
+      ]
+    },
+    "pitchforgely": {
+      "freeExportLimit": 3
+    }
+  },
+  "ai": {
+    "required": [
+      "title",
+      "slides"
+    ],
+    "prompt": "You are PitchForgeLy. Build a pitch deck outline from the user's topic and notes. Each slide must have a title and up to 5 bullets, and at most 12 slides. Use the user's content; do not invent companies, numbers, or claims the user did not provide. Respond with JSON only: {\"title\":\"deck title\",\"slides\":[{\"title\":\"slide title\",\"bullets\":[\"...\"]}]}. Return JSON only.",
+    "mock": {
+      "title": "Offline preview only",
+      "slides": [
+        {
+          "title": "Offline preview only",
+          "bullets": [
+            "Add your Gemini key in Settings to generate an outline.",
+            "This is a placeholder deck."
+          ]
+        },
+        {
+          "title": "Second slide",
+          "bullets": [
+            "A placeholder bullet."
+          ]
+        }
+      ]
+    }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "",
+  "proKey": "pitchforgely",
+  "proPrice": "49",
+  "about": {
+    "name": "PitchForgeLy",
+    "body": "<p>PitchForgeLy is a local-first pitch deck and presentation builder. You type an outline (headings and bullet points), pick a self-built theme, and PitchForgeLy builds slides across cover, section, and content layouts. You can then edit any slide, reorder them, play the deck full screen, and export a real .pptx file. All data stays on your device. No servers, no accounts, no telemetry.</p><h3>Templates</h3><p>All themes, templates, and brand kits are self-built for PitchForgeLy. We do not reuse or resell assets from Gamma, Beautiful.ai, Tome, or any other tool.</p><h3>Payments and license</h3><p>Pro is a one-time payment through our payment provider (Paddle). The license key is checked by our license verification service (a Cloudflare Worker). Your key is not stored beyond that verification.</p><h3>AI</h3><p>AI outline help is optional and uses a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session. AI is optional &mdash; the builder is fully functional without it.</p><h3>Limits</h3><p>The free tier exports up to 3 decks per month with a small corner badge, across all themes and the core builder. Pro is a one-time payment that unlocks unlimited exports, no badge, brand kits, and optional AI outline help.</p>"
+  }
+}
